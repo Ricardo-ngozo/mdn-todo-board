@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDN To-Do Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <div>
+        <h1>To-Do Board</h1>
+        <p>Vanilla HTML, CSS, and JavaScript</p>
+      </div>
+    </div>
+    <button class="reflection-button" id="reflectionButton" type="button">
+      Reflection
+    </button>
+  </header>
+
+  <main class="app-shell">
+    <section class="task-panel" aria-labelledby="taskFormHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="taskFormHeading">Tasks</h2>
+          <p id="taskCount">0 tasks</p>
+        </div>
+      </div>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">New task</label>
+        <input id="taskInput" name="task" type="text" placeholder="Add a task..." autocomplete="off" required>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="filter-group" aria-label="Filter tasks by status">
+        <button class="filter-button active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="active">Active</button>
+        <button class="filter-button" type="button" data-filter="completed">Completed</button>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      <p class="empty-state" id="emptyState">No tasks here yet.</p>
+    </section>
+  </main>
+
+  <dialog class="reflection-dialog" id="reflectionDialog" aria-labelledby="reflectionTitle">
+    <div class="dialog-header">
+      <h2 id="reflectionTitle">100-Word Reflection</h2>
+      <button class="icon-button" id="closeReflection" type="button" aria-label="Close reflection">x</button>
+    </div>
+    <p>
+      The MDN Window: localStorage page was the most useful reference because it explained that localStorage stores key-value data for the document origin and keeps it across browser sessions. That matched the assignment's persistence requirement exactly. Its examples for setItem(), getItem(), removeItem(), and clear() made saving and loading tasks feel direct without any library. I also used MDN's JSON.parse() and JSON.stringify() pages so the task array could become a string before storage and return to usable JavaScript objects after reload. Those pages helped keep the app simple, reliable, accessible, and fully vanilla JavaScript from start to finish for this assignment submission.
+    </p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
