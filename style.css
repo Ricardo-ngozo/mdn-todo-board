@@ -184,6 +184,17 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.overdue {
+  border-left: 5px solid #ff4d4d;
+  background: #332020;
+}
+
 .delete-button {
   padding: 7px 10px;
   color: #ffd7d7;

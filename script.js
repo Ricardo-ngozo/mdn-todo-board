@@ -9,6 +9,7 @@ const filterButtons = document.querySelectorAll(".filter-button");
 const reflectionButton = document.querySelector("#reflectionButton");
 const reflectionDialog = document.querySelector("#reflectionDialog");
 const closeReflection = document.querySelector("#closeReflection");
+const dueDateInput = document.querySelector("#dueDate"); // Nonkululeko
 
 let tasks = loadTasks();
 let currentFilter = "all";
@@ -52,6 +53,15 @@ function renderTasks() {
     const item = document.createElement("li");
     item.className = task.completed ? "task-item completed" : "task-item";
 
+    const today = new Date().toISOString().split("T")[0]; // Nonkululeko
+    if (
+      task.dueDate &&
+      task.dueDate < today &&
+      !task.completed
+    ) {
+      item.classList.add("overdue");
+    }    
+
     const checkbox = document.createElement("input");
     checkbox.className = "task-check";
     checkbox.type = "checkbox";
@@ -59,9 +69,13 @@ function renderTasks() {
     checkbox.setAttribute("aria-label", `Mark ${task.text} complete`);
     checkbox.addEventListener("change", () => toggleTask(task.id));
 
-    const text = document.createElement("span");
+    const text = document.createElement("div"); // Nonkululeko
     text.className = "task-text";
-    text.textContent = task.text;
+    text.innerHTML = `
+     <strong>${task.text}</strong>
+     <br>
+     <small> Due: ${task.dueDate || "No due date"}</small>
+     `; //Nonkululeko - Added due date display
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete-button";
@@ -80,10 +94,11 @@ function renderTasks() {
   emptyState.classList.toggle("show", visibleTasks.length === 0);
 }
 
-function addTask(text) {
+function addTask(text, dueDate) { // Nonkululeko
   tasks.push({
     id: `${Date.now()}-${Math.floor(Math.random() * 100000)}`,
     text,
+    dueDate, // Nonkululeko - Store due date in task object
     completed: false,
   });
 
@@ -119,8 +134,10 @@ taskForm.addEventListener("submit", (event) => {
     return;
   }
 
-  addTask(taskText);
+  const dueDate = dueDateInput.value; // Nonkululeko
+  addTask(taskText, dueDate); //Nonkululeko
   taskInput.value = "";
+  dueDateInput.value = ""; // Nonkululeko
   taskInput.focus();
 });
 
